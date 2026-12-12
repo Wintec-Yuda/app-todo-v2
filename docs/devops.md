@@ -18,7 +18,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo, mula
 
 | Mode | Perintah | Kapan |
 | --- | --- | --- |
-| Ngoding | `docker compose up -d db` redis mailpit, lalu `npm run start:dev` di api (worker: npm run start:worker) dan `npm run dev` di web | Sehari-hari |
+| Ngoding | `docker compose up -d db redis mailpit`, lalu `npm run start:dev` di api (worker: `npm run start:worker`) dan `npm run dev` di web | Sehari-hari |
 | Semua | `docker compose up --build` | Demo dan cek sebelum rilis |
 
 ## Variabel .env
@@ -47,7 +47,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo, mula
 
 - File `.env` tidak di-commit; `.env.example` di-commit tanpa nilai rahasia.
 - API di Compose menunggu db siap, lalu menjalankan `prisma migrate deploy`.
-- Test memakai database terpisah, `{{SLUG}}_test`.
+- Test memakai database terpisah, `apptodov2_test`.
 - `docker compose down -v` menghapus data database.
 - Folder foto disimpan di volume agar tidak hilang, dan tidak di-commit.
 - Build Docker memakai folder utama sebagai context, supaya `packages/shared` ikut terbawa.

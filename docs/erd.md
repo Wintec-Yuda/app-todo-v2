@@ -1,9 +1,9 @@
 # ERD
 
-[ISI: hubungan antar data, misalnya satu user punya banyak {{data}}]
+Satu user punya banyak tugas dan banyak refresh token. Tugas tidak punya subtugas, label, atau pemilik lain.
 
 ```
-users  1 ──── N  {{model}}
+users  1 ──── N  tasks
 users  1 ──── N  refresh_tokens
 ```
 
@@ -18,13 +18,16 @@ users  1 ──── N  refresh_tokens
 | `email_verified_at` | timestamptz | Boleh kosong |
 | `created_at` | timestamptz |  |
 
-## {{model}}
+## tasks
 
 | Kolom | Tipe | Keterangan |
 | --- | --- | --- |
 | `id` | uuid | PK |
 | `user_id` | uuid | FK ke `users.id` |
-| [ISI] | | |
+| `title` | varchar(120) | Wajib; spasi di ujung dibuang |
+| `notes` | text | Boleh kosong; maksimal 2000 karakter (dicek di validasi); teks kosong disimpan sebagai null |
+| `due_date` | date | Boleh kosong; tanggal saja, tanpa jam dan zona waktu |
+| `completed_at` | timestamptz | Boleh kosong; terisi berarti selesai |
 | `photo_key` | text | Boleh kosong; hanya kalau pakai foto (Rilis 2) |
 | `created_at` | timestamptz |  |
 | `updated_at` | timestamptz |  |
@@ -45,12 +48,12 @@ Satu user punya banyak refresh token, satu untuk tiap perangkat yang login.
 
 ## Index
 
-- `{{model}} (user_id, [ISI])`, sesuai urutan daftar.
+- `tasks (user_id, completed_at, due_date)`, sesuai urutan daftar.
 - `refresh_tokens (user_id)` dan `refresh_tokens (family_id)`.
 
 ## Aturan
 
 - ERD ini ditulis sebagai model di `apps/api/prisma/schema.prisma`.
 - Semua kolom dibuat sejak Rilis 1, termasuk yang baru dipakai di Rilis 2.
-- Menghapus user ikut menghapus {{data}} dan refresh token miliknya.
+- Menghapus user ikut menghapus tugas dan refresh token miliknya.
 - Kode verifikasi dan reset disimpan di Redis, jadi tidak punya tabel.

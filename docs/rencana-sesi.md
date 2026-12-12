@@ -57,10 +57,10 @@ Sesi dengan implementasi yang sama digabung jadi satu (misalnya Login Google di 
 
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
-| 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus di Actions | Arsitektur, DevOps, ERD, Keamanan |
+| 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus lokal, dan workflow GitHub Actions sudah ada (tidak perlu ditunggu) | Arsitektur, DevOps, ERD, Keamanan |
 | 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
-| 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
-| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Testing |
+| 3 | BE: CRUD tugas, tandai selesai, tenggat, urutan daftar, batas 500 tugas, dan hapus semua yang selesai | Test tugas, validasi, urutan, batas, dan hak akses lulus | ERD, API, Keamanan, Testing |
+| 4 | Web: akun dan tugas (kelompok tenggat, filter, cari, centang selesai, hapus semua yang selesai); logika (klien API, hook data, form, pengelompokan dan filter) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola tugas; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Testing |
 | 5 | Rilis 1: jalankan semua di Docker, README, dan video demo web | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2
@@ -70,10 +70,10 @@ Rilis 2 dimulai dengan realtime (sesi 6, opsional) dan mobile (sesi 7), lalu fit
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
 | 6 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
-| 7 | Mobile: akun, {{data}}, dan realtime (kalau sesi 6 dikerjakan); hanya tampilan, memakai ulang logika di `packages/shared`; nama paket Android `{{PAKET_ANDROID}}` dipilih di sini; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Realtime, Testing |
+| 7 | Mobile: akun, tugas, dan realtime (kalau sesi 6 dikerjakan); hanya tampilan, memakai ulang logika di `packages/shared`; nama paket Android `com.yuda.apptodov2` (sudah ditetapkan, jangan diganti) dipakai di sini; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola tugas di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Realtime, Testing |
 | 8 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
 | 9 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
-| 10 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
+| 10 | Deeplink: detail di web dan mobile (opsional) | Link apptodov2:// membuka data yang benar | Deeplink, UI/UX, Testing |
 | 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: cek ulang, README, dan video demo baru | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di tab Rilis terpenuhi | UI/UX, Auth, Rilis, DevOps, Testing |
 | 12 | Online (tambahan, hanya kalau mau): VPS, domain, HTTPS, SMTP, foto ke CDN, backup, CD, APK, halaman download, dan App Links | Daftar cek online di tab Rilis terpenuhi | Online, Rilis, DevOps, Keamanan, CDN, Deeplink, Auth, Testing |
 

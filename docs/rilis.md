@@ -30,7 +30,7 @@ Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat README di
 
 ### Rilis 1
 
-- [ ] Register, login, dan tambah {{data}} berhasil di web.
+- [ ] Register, login, dan tambah tugas berhasil di web.
 - [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, dan link video demo.
 
 ### Rilis 2
@@ -38,13 +38,13 @@ Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat README di
 - [ ] Aplikasi mobile berjalan di HP dan sinkron dengan web.
 - [ ] Login Google berhasil di web dan HP.
 - [ ] Foto yang diunggah tampil di web dan HP.
-- [ ] Link `{{SLUG}}://{{model}}/<id>` membuka detail {{data}}.
+- [ ] Link `apptodov2://tasks/<id>` membuka detail tugas.
 - [ ] README dan video demo sudah diperbarui.
 
 ## Aturan
 
 - Nomor versi dinaikkan setiap rilis.
-- Nama paket Android `{{PAKET_ANDROID}}` dipakai sejak sesi mobile pertama (sesi 7) dan tidak diganti.
+- Nama paket Android `com.yuda.apptodov2` dipakai sejak sesi mobile pertama (sesi 7) dan tidak diganti.
 
 ## Online
 

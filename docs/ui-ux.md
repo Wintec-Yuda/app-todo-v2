@@ -6,15 +6,15 @@ Tampilan modern dan minimalis, seragam di web dan mobile: layar akun yang tetap,
 
 ```
 Buka aplikasi
-  |-- sesi masih ada --> Daftar {{data}}
+  |-- sesi masih ada --> Daftar tugas
   +-- tidak ada sesi --> Login
 
-Login (email; Google di R2) --> Daftar {{data}}
-Register --> Verifikasi kode --> Daftar {{data}}
+Login (email; Google di R2) --> Daftar tugas
+Register --> Verifikasi kode --> Daftar tugas
 Lupa password (email) --> Kode reset --> Password baru --> Login
 
-Daftar {{data}} --> Detail / Tambah / Ubah
-Daftar {{data}} --> Logout --> Login
+Daftar tugas --> Detail / Tambah / Ubah
+Daftar tugas --> Logout --> Login
 ```
 
 Kalau login dengan akun yang belum diverifikasi, user diarahkan ke Verifikasi kode.
@@ -27,17 +27,17 @@ Tanda **R2** berarti baru dibuat di Rilis 2; selebihnya Rilis 1. **Rilis 1 hanya
 | --- | --- |
 | Register | Email, password (bisa ditampilkan), tombol Daftar, link ke Login; R2: tombol Google |
 | Login | Email, password (bisa ditampilkan), tombol Masuk, link Lupa password, link ke Register; R2: tombol Google |
-| Daftar {{data}} | [ISI: isi tiap item], tombol Tambah, menu Pengaturan |
-| Tambah / Ubah | [ISI: input], tombol Simpan, tombol Batal; R2 (opsional): pilih atau hapus foto |
-| Detail {{data}} | [ISI: yang ditampilkan], tombol Ubah dan Hapus; R2 (opsional): foto, tombol Salin link |
+| Daftar tugas | Tiap item: kotak centang selesai, judul, satu baris catatan, chip tenggat ("Hari ini", "Terlambat", atau tanggal); filter Semua / Aktif / Selesai dengan jumlah; kolom cari, tombol Tambah, menu Pengaturan |
+| Tambah / Ubah | Judul (wajib, hint "Maksimal 120 karakter"), Catatan (boleh kosong, beberapa baris), Tenggat (pemilih tanggal, bisa dikosongkan), tombol Simpan, tombol Batal; R2 (opsional): pilih atau hapus foto |
+| Detail tugas | Kotak centang selesai dan judul, chip status ("Aktif" atau "Selesai"), tenggat, catatan lengkap, tanggal dibuat dan tanggal selesai, tombol Ubah dan Hapus; R2 (opsional): foto, tombol Salin link |
 | Verifikasi kode | Input 6 angka, tombol Verifikasi, kirim ulang dengan hitung mundur 60 detik, link Ganti email (kembali ke Register) |
 | Lupa password | Input email, tombol Kirim kode, link ke Login |
 | Kode reset | Input 6 angka, tombol Verifikasi, kirim ulang dengan hitung mundur 60 detik |
 | Password baru | Input password baru (bisa ditampilkan), tombol Simpan, lalu ke Login |
 
-### Isi daftar {{data}}
+### Isi daftar tugas
 
-- [ISI: urutan dan pengelompokan]
+- Dikelompokkan menjadi Terlambat, Hari ini, Mendatang, Tanpa tenggat, lalu Selesai; grup kosong tidak ditampilkan. Di dalam grup, tenggat terdekat dulu, lalu yang terbaru dibuat; grup Selesai diurutkan dari yang paling baru diselesaikan. Filter Aktif menyembunyikan grup Selesai, filter Selesai hanya menampilkannya. Pencarian menyaring judul dan catatan di dalam filter yang aktif. Grup Selesai punya tombol "Hapus semua yang selesai" dengan dialog konfirmasi. Mencentang item memindahkannya ke grup Selesai tanpa membuka detail.
 - Ketuk item untuk membuka detail.
 - Menu Pengaturan berisi Logout; R2 menambah pilihan Tema dan Bahasa.
 
@@ -46,13 +46,13 @@ Tanda **R2** berarti baru dibuat di Rilis 2; selebihnya Rilis 1. **Rilis 1 hanya
 | Kondisi | Yang tampil |
 | --- | --- |
 | Loading | Indikator berputar; tombol dinonaktifkan saat mengirim |
-| Kosong | "Belum ada {{data}}" dan tombol Tambah |
+| Kosong | "Belum ada tugas" dan tombol Tambah |
 | Input salah | Pesan merah di bawah input |
 | Gagal memuat | Pesan error dan tombol Coba lagi |
 | Berhasil | Daftar langsung berubah |
 | Sesi habis | Kembali ke Login |
 | Koneksi putus | Tulisan kecil "Menyambung lagi…"; setelah tersambung, daftar dimuat ulang |
-| {{Data}} yang dibuka dihapus di perangkat lain | Pesan "{{Data}} sudah dihapus", lalu kembali ke daftar |
+| Tugas yang dibuka dihapus di perangkat lain | Pesan "Tugas sudah dihapus", lalu kembali ke daftar |
 | Aksi gagal (simpan, ubah, hapus) | Pesan singkat di bawah layar; data kembali seperti semula |
 
 ## Validasi form
@@ -145,7 +145,7 @@ Semua komponen memakai token di atas. Tidak ada mockup: model dan skill Design m
 | Dialog | Lebar 400 px (web, di tengah) atau 326 px (mobile, di bawah), sudut 12 px, judul berupa pertanyaan, penjelasan akibat, tombol Batal (sekunder) lalu tombol aksi di kanan. Latar belakang digelapkan |
 | Laci form (web) | Tambah / Ubah muncul dari kanan, lebar 440 px; kepala berisi judul dan tombol tutup, kaki berisi Batal dan Simpan |
 | Toast | Latar `text`, teks `bg`, ikon centang, di bawah tengah, hilang sendiri dalam 4 detik; kalau error: ikon dan pesan singkat |
-| Keadaan kosong | Ikon di kotak `primarySoft` 56 px, judul "Belum ada {{data}}", satu kalimat, tombol Tambah |
+| Keadaan kosong | Ikon di kotak `primarySoft` 56 px, judul "Belum ada tugas", satu kalimat, tombol Tambah |
 | Loading | Lihat "Interaksi dan animasi" |
 | Logo | Kotak 40 px bulat 12 px berwarna `primary` dengan ikon Lucide putih; ganti ikon dan nama sesuai app |
 
@@ -209,7 +209,7 @@ Bahasa Indonesia dan Inggris; awalnya mengikuti bahasa perangkat (selain keduany
 
 - Pilihan bahasa ada di Login, Register, dan menu Pengaturan.
 - Semua teks diambil dari file `id.json` dan `en.json`, termasuk pesan validasi dan error.
-- Web memakai `next-intl` tanpa awalan bahasa di URL, supaya link {{data}} tidak berubah.
+- Web memakai `next-intl` tanpa awalan bahasa di URL, supaya link tugas tidak berubah.
 - Mobile memakai `i18next`, `react-i18next`, dan `expo-localization`.
 - Isi yang ditulis user tidak diterjemahkan.
 
@@ -217,7 +217,7 @@ Bahasa Indonesia dan Inggris; awalnya mengikuti bahasa perangkat (selain keduany
 
 - Web: daftar dan detail berdampingan; Tambah / Ubah berupa laci dari kanan di halaman daftar (lihat "Layar web yang lebar").
 - Mobile: detail dan Tambah / Ubah berupa layar sendiri dengan bilah atas 56 px; tombol minimal setinggi 44 px; aksi Simpan di bawah layar.
-- Keduanya: hapus {{data}} meminta konfirmasi lewat dialog, dan berhasil atau gagal diberi tahu lewat toast.
+- Keduanya: hapus tugas meminta konfirmasi lewat dialog, dan berhasil atau gagal diberi tahu lewat toast.
 - Layar akun memakai isi yang sama di web dan mobile.
 
 ## Cara merancang layar

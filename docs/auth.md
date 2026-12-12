@@ -8,7 +8,7 @@ Dua cara masuk, email dengan password atau Google, menuju satu akun per email.
 2. API memasukkan pekerjaan kirim email ke antrean.
 3. Worker mengirim kode 6 angka.
 4. User memasukkan kode; client mengirim email, kode, dan password.
-5. Akun terverifikasi, API memberi token, dan user langsung masuk ke daftar {{data}}.
+5. Akun terverifikasi, API memberi token, dan user langsung masuk ke daftar tugas.
 
 Register dengan email yang sudah terverifikasi dijawab "email sudah terdaftar". Ini disengaja supaya jelas bagi user, dan dibatasi 5 kali per menit.
 

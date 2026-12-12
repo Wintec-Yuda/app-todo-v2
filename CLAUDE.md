@@ -1,6 +1,6 @@
-# {{NAMA_APP}}
+# Todo v2
 
-[ISI: satu kalimat tentang app]. Web dan mobile dengan satu backend; Rilis 1 hanya web, mobile menyusul di Rilis 2. Semua keputusan ada di `docs/`.
+Todo v2 adalah daftar tugas pribadi dengan tenggat, tanda selesai, filter, dan pencarian. Web dan mobile dengan satu backend; Rilis 1 hanya web, mobile menyusul di Rilis 2. Semua keputusan ada di `docs/`.
 
 ## Wajib sebelum coding
 
